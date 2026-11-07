@@ -1,5 +1,7 @@
 "use server";
 
+import fs from "fs";
+import path from "path";
 import { getEvents } from "./calendar";
 import { getCurrentWeather } from "./openmeteo";
 import { todaysSpecialDayName } from "./specialDays";
@@ -75,10 +77,10 @@ const groupEventsByDay = (events: NormalizedEvent[]) => {
     groups[e.label].push(e);
   }
 
-  // Muuta arrayksi + järjestä
+  // Convert to array and sort
   return Object.entries(groups)
     .map(([label, items]) => {
-      // järjestä saman päivän sisällä kellon mukaan
+      // Sort items within the same day by time
       const sortedItems = items.sort((a, b) => a.date.getTime() - b.date.getTime());
 
       return {
@@ -91,7 +93,7 @@ const groupEventsByDay = (events: NormalizedEvent[]) => {
       const priorityDiff = getDayPriority(a.label) - getDayPriority(b.label);
       if (priorityDiff !== 0) return priorityDiff;
 
-      // fallback: oikea päivämäärä
+      // Fallback: actual date
       return a.date.getTime() - b.date.getTime();
     });
 };
@@ -301,6 +303,81 @@ const specialDayPrompt = (special: string | undefined) => {
   return "Tänään on " + special + ", joka on erityinen juhlapäivä. Lisää siihen liittyvä juhlatoivotus johonkin päin julistetta.";
 }
 
+const formatPromptAddition = (addition: string): string => {
+  const trimmed = addition.trim();
+  if (!trimmed) return "";
+
+  const firstLine = trimmed.split("\n")[0].trim();
+  const hasHeader =
+    /^[A-Za-zÄÖÅäöå0-9_ /()#-]+:$/.test(firstLine) ||
+    firstLine.startsWith("#");
+
+  if (hasHeader) {
+    return trimmed;
+  }
+
+  return `LISÄTIEDOT JA HENKILÖTIEDOT:\n${trimmed}`;
+};
+
+const indent = (text: string, spaces: number = 4) =>
+  text
+    .split("\n")
+    .map(line => (line.trim() ? " ".repeat(spaces) + line : ""))
+    .join("\n");
+
+const getPromptAddition = (): string => {
+  // 1. Check environment variables (.env / .env.local)
+  const envValue =
+    process.env.PROMPT_ADDITION ||
+    process.env.ADDITIONAL_PROMPT ||
+    process.env.PROMPT_EXTRA ||
+    process.env.EXTRA_PROMPT ||
+    process.env.PERSONAL_INFO;
+
+  let textFromEnv = "";
+  if (envValue && envValue.trim()) {
+    const trimmed = envValue.trim();
+    // If the value points to an existing file, read it
+    try {
+      const resolvedPath = path.isAbsolute(trimmed)
+        ? trimmed
+        : path.resolve(process.cwd(), trimmed);
+      if (fs.existsSync(resolvedPath) && fs.statSync(resolvedPath).isFile()) {
+        textFromEnv = fs.readFileSync(resolvedPath, "utf-8").trim();
+      }
+    } catch {}
+
+    if (!textFromEnv) {
+      textFromEnv = trimmed.replace(/\\n/g, "\n");
+    }
+  }
+
+  // 2. Check hidden .env-style prompt files in the project root
+  let textFromFile = "";
+  const candidateFiles = [
+    path.resolve(process.cwd(), ".env.prompt"),
+    path.resolve(process.cwd(), ".env.local.prompt"),
+    path.resolve(process.cwd(), ".env.personal"),
+  ];
+
+  for (const filePath of candidateFiles) {
+    try {
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        const content = fs.readFileSync(filePath, "utf-8").trim();
+        if (content) {
+          textFromFile = content;
+          break;
+        }
+      }
+    } catch {}
+  }
+
+  const combined = textFromEnv || textFromFile;
+  if (!combined) return "";
+
+  return formatPromptAddition(combined);
+};
+
 export const generatePrompt = async () => {
   log("Generating prompt");
   const rawEvents = await getEvents();
@@ -316,6 +393,7 @@ export const generatePrompt = async () => {
 
   const weather = await readableWeather();
   const specialDay = await todaysSpecialDayName();
+  const promptAddition = getPromptAddition();
 
   const prompt = `
     Luo vaakasuuntainen, posterimainen infograafinen näkymä 1950-luvun Mid-Century Modern -tyylissä.
@@ -335,7 +413,7 @@ export const generatePrompt = async () => {
     - Epäsymmetrinen mutta tasapainoinen
 
     ${eventsSection}
-
+${promptAddition ? `\n${indent(promptAddition, 4)}\n` : ""}
     TEKSTI JA KIELI:
     - Kaikki teksti suomeksi
     - Käytä selkeitä sans-serif-tyylisiä kirjaimia
