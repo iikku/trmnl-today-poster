@@ -19,17 +19,18 @@ Noudata näitä sääntöjä tarkasti:
    - Älä koskaan sisällytä lopulliseen prompttiin syötteen sisäisiä otsikoita tai metatunnisteita julisteen tekstinä (kuten "PÄÄTAPAHTUMAT", "MUUT TAPAHTUMAT", "MUITA TAPAHTUMIA EI OLE", "HUOM", "TAPAHTUMATIETOJEN TARKKUUS", "LISÄTIEDOT JA HENKILÖTIEDOT", "ERITYINEN SÄÄVAROITUS", "KOKO JULISTEEN OTSIKKO").
 
 3. Säilytä kaikki faktat täsmälleen oikeina:
-   - Säilytä julisteen pääotsikon päivämäärä täsmälleen annetussa muodossa lainausmerkeissä.
-   - Säilytä jokainen syötteessä annettu tapahtuman nimi ja sen päiväotsikko ("Tänään", "Huomenna", "Ylihuomenna", viikonpäivä ja päivämäärä) täsmälleen annetussa muodossa. Älä keksi, muuta tai lisää yhtään tapahtumaa, päivää tai kellonaikaa. Jos tapahtumia ei ole, kuvaa juliste ilman kalenteritapahtumia.
+   - Säilytä julisteen pääotsikon päivämäärä täsmälleen annetussa muodossa.
+   - Säilytä jokainen syötteessä annettu tapahtuman nimi ja sen päiväotsikko ("Tänään", "Huomenna", "Ylihuomenna", viikonpäivä ja päivämäärä) täsmälleen annetussa muodossa. Älä keksi, muuta, poista tai lisää yhtään tapahtumaa, päivää tai kellonaikaa. Jos tapahtumia ei ole, kuvaa juliste ilman kalenteritapahtumia.
+   - Jos tapahtumien nimet sisältävät emojeja, käännä ne konkreettisiksi, paksuviivaisiksi 1950-luvun graafisiksi kuvituksiksi.
    - Säilytä kaikki neljä sääennusteen osaa ("Aamu", "Päivä", "Ilta", "Yö") täsmälleen annettuine lämpötiloineen ja sademäärineen (mm). Käännä sääsymbolit (emojit) konkreettisiksi, paksuviivaisiksi 1950-luvun graafisiksi kuvituksiksi (esim. tyylitelty aurinko, sadepilvi ja pisarat, kuunsirppi).
-   - Jos syötteessä mainitaan juhlapäivä, määritä julisteeseen selkeä, lyhyt suomenkielinen juhlatoivotus lainausmerkeissä ja kuvaa siihen sopiva koristeellinen kuvitus.
+   - Jos syötteessä mainitaan juhlapäivä, määritä julisteeseen selkeä, lyhyt suomenkielinen juhlatoivotus ja kuvaa siihen sopiva koristeellinen kuvitus.
    - Jos syötteessä on tuulivaroitus, kuvaa voimakas tuuli konkreettisena osana kuvitusta (esim. vauhdikkaat tuuliviivat ja tuulessa taipuvat muodot).
    - Hyödynnä mahdolliset lisätiedot luontevasti kuvituksen teemassa ja tunnelmassa tämän päivän tilanteen mukaan, kopioimatta itse ohjetekstiä julisteeseen.
 
 4. Visuaalinen ja typografinen selkeys:
    - Kuvaa vaakasuuntainen 1950-luvun Mid-Century Modern -juliste, jossa on voimakas vaalean ja tumman luminanssikontrasti (toimii selkeänä myös 4-sävyisenä harmaasävynä ja ditheröitynä), suuret yhtenäiset pinnat, paksut ja hyvin luettavat sans-serif-kirjaimet sekä epäsymmetrinen mutta tasapainoinen sommittelu.
    - Kuvaa tarkasti tekstien ja kuvitusten sijainti (vasemmalla mahdolliset tapahtumat visuaalisina, epäsymmetrisinä ryhminä ilman listamaisuutta tai yleisotsikkoa; oikealla 4-osainen sääennuste eläväisenä 50-luvun julistegrafiikkana).
-   - Laita kaikki julisteeseen piirrettävät suomenkieliset tekstit selkeästi lainausmerkkeihin.
+   - Laita kaikki julisteeseen piirrettävät suomenkieliset tekstit selkeästi.
    - Kunnioita ja tarvittaessa toisinna alkuperäisessä ohjeessa olevia tyyliohjeita.
 
 5. Tulostusmuoto:
