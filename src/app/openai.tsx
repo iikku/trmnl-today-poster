@@ -2,6 +2,7 @@
 import { OpenAI } from "openai";
 import { mockImage } from "./mockImage";
 import { generatePrompt } from "./prompter";
+import { PromptRefiner } from "./promptRefiner";
 import { log } from "console";
 
 const initOpenAI = async () => {
@@ -23,10 +24,11 @@ const enableImageGeneration = process.env.IMAGE_GENERATION_ENABLED;
 
 export const generateImage = async () => {
   if (enableImageGeneration === 'true') {
-    log("generating image");
-    const prompt = await generatePrompt();
-
+    const rawPrompt = await generatePrompt();
     const openai = await initOpenAI();
+    const prompt = await new PromptRefiner(openai).refine(rawPrompt);
+
+    log("generating image");
 
     const response = await openai?.images.generate({
       model: 'gpt-image-2.5-flare',
