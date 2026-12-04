@@ -30,9 +30,10 @@ Noudata näitä sääntöjä tarkasti:
    - Kuvaa vaakasuuntainen 1950-luvun Mid-Century Modern -juliste, jossa on voimakas vaalean ja tumman luminanssikontrasti (toimii selkeänä myös 4-sävyisenä harmaasävynä ja ditheröitynä), suuret yhtenäiset pinnat, paksut ja hyvin luettavat sans-serif-kirjaimet sekä epäsymmetrinen mutta tasapainoinen sommittelu.
    - Kuvaa tarkasti tekstien ja kuvitusten sijainti (vasemmalla mahdolliset tapahtumat visuaalisina, epäsymmetrisinä ryhminä ilman listamaisuutta tai yleisotsikkoa; oikealla 4-osainen sääennuste eläväisenä 50-luvun julistegrafiikkana).
    - Laita kaikki julisteeseen piirrettävät suomenkieliset tekstit selkeästi lainausmerkkeihin.
+   - Kunnioita ja tarvittaessa toisinna alkuperäisessä ohjeessa olevia tyyliohjeita.
 
 5. Tulostusmuoto:
-   - Palauta ainoastaan valmis, suomenkielinen, deskriptiivinen kuvaprompti sellaisenaan ilman johdantoja, kommentteja tai markdown-koodilohkoja.`;
+   - Palauta ainoastaan valmis, suomenkielinen, deskriptiivinen, rikas, kattava kuvaprompti sellaisenaan ilman johdantoja, kommentteja tai markdown-koodilohkoja.`;
 
 /**
  * Refines a structured, conditional poster specification into an unambiguous,
